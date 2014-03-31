@@ -12,7 +12,7 @@
 Summary: Utilities to configure the GNOME desktop
 Name: control-center
 Version: 3.8.6
-Release: 1%{?dist}
+Release: 15%{?dist}
 Epoch: 1
 License: GPLv2+ and GFDL
 #VCS: git:git://git.gnome.org/gnome-control-center
@@ -23,6 +23,31 @@ URL: http://www.gnome.org
 Patch0: distro-logo.patch
 
 Patch1: 0001-background-Fix-test-chooser-dialog-build-with-some-l.patch
+Patch2: 0001-bluetooth-Fix-crash-when-exiting-during-a-connection.patch
+Patch3: 0001-network-Fix-crasher-when-NM-restarts.patch
+
+# fix network editor apply button
+Patch4: 0001-network-Mark-connection-editor-as-changed-when-appro.patch
+
+Patch5: 0001-networking-set-mnemonic-widget-for-labels-and-values.patch
+
+Patch6: 0001-users-Improve-logged-in-check-when-deleting-users.patch
+
+Patch7: 0001-network-add-Team-to-connection-editor-rh-1040525.patch
+Patch8: 0001-network-Remove-Team-from-translations.patch
+
+# diff of po/, from 189444fb05 against 3.8.6
+Patch9: translation-updates-3.8.6.patch
+
+Patch10: 0001-privacy-Don-t-leak-the-dialogs.patch
+
+Patch11: 0001-privacy-Immediately-option-not-truthful.patch
+
+# translation updates for bn_IN
+Patch12: more-translations.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=840913
+Patch13: 0001-display-Make-the-Apply-button-insensitive-for-invali.patch
 
 Requires: gnome-settings-daemon >= %{gsd_version}
 Requires: redhat-menus >= %{redhat_menus_version}
@@ -138,6 +163,18 @@ utilities.
 %setup -q -n gnome-control-center-%{version}
 %patch0 -p1 -b .distro-logo
 %patch1 -p1 -b .linker
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1 -b .network-apply
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p2
+%patch13 -p1
 
 %build
 %configure \
@@ -224,6 +261,62 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Thu Mar 27 2014 Debarshi Ray <debarshir@redhat.com> 3.8.6-15
+- Disable the apply button if the display can not be applied
+Resolves: #840913
+
+* Tue Mar 18 2014 Matthias Clasen <mclasen@redhat.com> 3.8.6-14
+- Translation updates for Bengali
+Resolves: #1030321
+
+* Thu Feb 27 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6-13
+- Fix untruthful "Immediately" option in Privacy panel
+Resolves: #1056247
+
+* Wed Feb 26 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6-12
+- Fix unexpected Off label in Usage & History dialogue
+Resolves: #1054404
+
+* Tue Feb 18 2014 Matthias Clasen <mclasen@redhat.com> 3.8.6-11
+- Translation updates
+Resolves: #1030321
+
+* Tue Feb 18 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6-10
+- Add support for network Teams
+Resolves: #1040525
+
+* Mon Feb 17 2014 Matthias Clasen <mclasen@redhat.com> - 1:3.8.6-9
+- Fix a typo in the German translation
+Resolves: #1054796
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:3.8.6-8
+- Mass rebuild 2014-01-24
+
+* Wed Jan 22 2014 Ray Strode <rstrode@redhat.com> - 1:3.8.6-7
+- Update logo to better match mockups from Brand team
+Resolves: #1053000
+
+* Fri Jan 10 2014 Matthias Clasen <mclasen@redhat.com> - 1:3.8.6-6
+- Improve user deletion dialog
+Resolves: #1051525
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:3.8.6-5
+- Mass rebuild 2013-12-27
+
+* Mon Dec 09 2013 Bastien Nocera <bnocera@redhat.com> 3.8.6-4
+- Add mnemonic widget links
+Resolves: #1039111
+
+* Tue Nov 26 2013 Matthias Clasen <mclasen@redhat.com> 3.8.6-3
+- Fix network panel apply button
+Resolves: #1029788
+
+* Fri Nov 22 2013 Bastien Nocera <bnocera@redhat.com> 3.8.6-2
+- Fix potential unset variable use in distro logo patch
+- Fix crasher when NM restarts
+- Fix crasher when disconnecting from a Bluetooth device
+Resolves: #1030904, #1032736
+
 * Thu Oct 31 2013 Bastien Nocera <bnocera@redhat.com> 3.8.6-1
 - Update to 3.8.6
 Resolves: #1016208

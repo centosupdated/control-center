@@ -1,4 +1,4 @@
-From 560ccfcd138936fdcae591aa212c01fa58606a79 Mon Sep 17 00:00:00 2001
+From aeed981c1aaf12174fcc7b166568598d35998722 Mon Sep 17 00:00:00 2001
 From: Matthias Clasen <mclasen@redhat.com>
 Date: Sun, 31 Mar 2013 20:28:19 -0400
 Subject: [PATCH] info: Switch around GNOME and distro information
@@ -8,15 +8,15 @@ information in the small print.
 
 https://bugzilla.gnome.org/show_bug.cgi?id=695691
 ---
- panels/info/cc-info-panel.c | 97 ++++++++++++++++++++++++++++++++++-----------
+ panels/info/cc-info-panel.c | 98 ++++++++++++++++++++++++++++++++++-----------
  panels/info/info.ui         | 77 +++++++++++++++++++++++++----------
- 2 files changed, 128 insertions(+), 46 deletions(-)
+ 2 files changed, 129 insertions(+), 46 deletions(-)
 
 diff --git a/panels/info/cc-info-panel.c b/panels/info/cc-info-panel.c
-index 67f9b5d..6baee67 100644
+index 67f9b5d..048fbf8 100644
 --- a/panels/info/cc-info-panel.c
 +++ b/panels/info/cc-info-panel.c
-@@ -511,48 +511,92 @@ cc_info_panel_class_init (CcInfoPanelClass *klass)
+@@ -511,48 +511,93 @@ cc_info_panel_class_init (CcInfoPanelClass *klass)
  }
  
  static char *
@@ -66,6 +66,7 @@ index 67f9b5d..6baee67 100644
    name = NULL;
 -
 +  version = NULL;
++  pretty_name = NULL;
    if (g_file_get_contents ("/etc/os-release", &buffer, NULL, NULL))
      {
 -       char *start, *end;
@@ -133,7 +134,7 @@ index 67f9b5d..6baee67 100644
  
    return result;
  }
-@@ -1579,6 +1623,11 @@ info_panel_setup_overview (CcInfoPanel  *self)
+@@ -1579,6 +1624,11 @@ info_panel_setup_overview (CcInfoPanel  *self)
    gtk_label_set_text (GTK_LABEL (widget), text ? text : "");
    g_free (text);
  
@@ -149,7 +150,7 @@ diff --git a/panels/info/info.ui b/panels/info/info.ui
 index c7b193a..74f3c98 100644
 --- a/panels/info/info.ui
 +++ b/panels/info/info.ui
-@@ -237,13 +237,14 @@
+@@ -237,13 +237,16 @@
                            <object class="GtkBox" id="vbox2">
                              <property name="visible">True</property>
                              <property name="can_focus">False</property>
@@ -161,12 +162,14 @@ index c7b193a..74f3c98 100644
                                  <property name="visible">True</property>
                                  <property name="can_focus">False</property>
 -                                <property name="pixbuf">GnomeLogoVerticalMedium.svg</property>
-+                                <property name="pixel_size">128</property>
-+                                <property name="icon_name">fedora-logo-icon</property>
++
++                                <property name="file">/usr/share/pixmaps/fedora-logo.png</property>
++                                <property name="margin-top">30</property>
++                                <property name="margin-bottom">30</property>
                                </object>
                                <packing>
                                  <property name="expand">False</property>
-@@ -252,11 +253,12 @@
+@@ -252,11 +255,12 @@
                                </packing>
                              </child>
                              <child>
@@ -180,7 +183,7 @@ index c7b193a..74f3c98 100644
                                  <attributes>
                                    <attribute name="scale" value="1.25"/>
                                  </attributes>
-@@ -320,19 +322,35 @@
+@@ -320,19 +324,35 @@
                                    </packing>
                                  </child>
                                  <child>
@@ -220,7 +223,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -347,8 +365,8 @@
+@@ -347,8 +367,8 @@
                                      </style>
                                    </object>
                                    <packing>
@@ -231,7 +234,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -392,7 +410,7 @@
+@@ -392,7 +412,7 @@
                                    </packing>
                                  </child>
                                  <child>
@@ -240,7 +243,7 @@ index c7b193a..74f3c98 100644
                                      <property name="visible">True</property>
                                      <property name="can_focus">False</property>
                                      <property name="xalign">0</property>
-@@ -402,8 +420,23 @@
+@@ -402,8 +422,23 @@
                                    <packing>
                                      <property name="left_attach">1</property>
                                      <property name="right_attach">2</property>
@@ -266,7 +269,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -417,8 +450,8 @@
+@@ -417,8 +452,8 @@
                                    <packing>
                                      <property name="left_attach">1</property>
                                      <property name="right_attach">2</property>
@@ -277,7 +280,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -500,8 +533,8 @@
+@@ -500,8 +535,8 @@
                                      </style>
                                    </object>
                                    <packing>
@@ -288,7 +291,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -529,8 +562,8 @@
+@@ -529,8 +564,8 @@
                                    <packing>
                                      <property name="left_attach">1</property>
                                      <property name="right_attach">2</property>
@@ -299,7 +302,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -548,8 +581,8 @@
+@@ -548,8 +583,8 @@
                                      </style>
                                    </object>
                                    <packing>
@@ -310,7 +313,7 @@ index c7b193a..74f3c98 100644
                                    </packing>
                                  </child>
                                  <child>
-@@ -563,8 +596,8 @@
+@@ -563,8 +598,8 @@
                                    <packing>
                                      <property name="left_attach">1</property>
                                      <property name="right_attach">2</property>
