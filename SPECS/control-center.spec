@@ -12,7 +12,7 @@
 Summary: Utilities to configure the GNOME desktop
 Name: control-center
 Version: 3.8.6
-Release: 15%{?dist}
+Release: 18%{?dist}
 Epoch: 1
 License: GPLv2+ and GFDL
 #VCS: git:git://git.gnome.org/gnome-control-center
@@ -48,6 +48,14 @@ Patch12: more-translations.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=840913
 Patch13: 0001-display-Make-the-Apply-button-insensitive-for-invali.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1094480
+Patch14: 0001-keyboard-Make-it-possible-to-stop-watching-for-WM-ch.patch
+Patch15: 0002-keyboard-Fix-a-crash-if-the-WM-changes-or-restarts.patch
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=741661
+Patch16: 0001-network-Fix-typo-in-NetworkManager-version-checking.patch
+Patch17: 0001-network-Also-work-with-NM-1.0.patch
 
 Requires: gnome-settings-daemon >= %{gsd_version}
 Requires: redhat-menus >= %{redhat_menus_version}
@@ -175,6 +183,10 @@ utilities.
 %patch11 -p1
 %patch12 -p2
 %patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 %configure \
@@ -261,6 +273,17 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Thu Jan 15 2015 Bastien Nocera <bnocera@redhat.com> 3.8.6-18
+- Make network panel work with NetworkManager 1.0
+Resolves: #1175499
+
+* Thu Oct 09 2014 David King <dking@redhat.com> - 3.8.6-17
+- Rebuild for libgtop2 soversion bump (#1151155)
+
+* Fri Sep 05 2014 Bastien Nocera <bnocera@redhat.com> 3.8.6-16
+- Fix possible crasher after visiting keyboard panel
+Resolves: #1094480
+
 * Thu Mar 27 2014 Debarshi Ray <debarshir@redhat.com> 3.8.6-15
 - Disable the apply button if the display can not be applied
 Resolves: #840913
