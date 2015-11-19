@@ -1,78 +1,67 @@
 %define gettext_package gnome-control-center-2.0
 
-%define glib2_version 2.35.1
-%define gtk3_version 3.7.7
+%define glib2_version 2.39.91
+%define gtk3_version 3.13.0
 %define gsd_version 3.7.3
-%define gnome_desktop_version 3.7.90
+%define gnome_desktop_version 3.11.3
+%define gsettings_desktop_schemas_version 3.13.91
 %define desktop_file_utils_version 0.9
-%define redhat_menus_version 1.8
-%define gnome_menus_version 3.7.90
-%define libXrandr_version 1.2.99
 
 Summary: Utilities to configure the GNOME desktop
 Name: control-center
-Version: 3.8.6
-Release: 18%{?dist}
+Version: 3.14.5
+Release: 8%{?dist}
 Epoch: 1
 License: GPLv2+ and GFDL
 #VCS: git:git://git.gnome.org/gnome-control-center
-Source: http://download.gnome.org/sources/gnome-control-center/3.8/gnome-control-center-%{version}.tar.xz
+Source: http://download.gnome.org/sources/gnome-control-center/3.14/gnome-control-center-%{version}.tar.xz
 URL: http://www.gnome.org
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=695691
 Patch0: distro-logo.patch
 
-Patch1: 0001-background-Fix-test-chooser-dialog-build-with-some-l.patch
-Patch2: 0001-bluetooth-Fix-crash-when-exiting-during-a-connection.patch
-Patch3: 0001-network-Fix-crasher-when-NM-restarts.patch
+Patch1: control-center-translations-3.14.patch
 
-# fix network editor apply button
-Patch4: 0001-network-Mark-connection-editor-as-changed-when-appro.patch
+# https://bugzilla.gnome.org/show_bug.cgi?id=749972
+Patch2: 0001-network-Prevent-a-use-after-free-crash-when-removing.patch
 
-Patch5: 0001-networking-set-mnemonic-widget-for-labels-and-values.patch
+# https://bugzilla.gnome.org/show_bug.cgi?id=727871
+Patch3: 0001-user-accounts-use-common-function-for-error-messages.patch
+Patch4: 0001-user-accounts-fix-enterprise-accounts-deleting.patch
 
-Patch6: 0001-users-Improve-logged-in-check-when-deleting-users.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1232758
+Patch5: 0001-printers-Show-border-around-No-printers-detected-tex.patch
 
-Patch7: 0001-network-add-Team-to-connection-editor-rh-1040525.patch
-Patch8: 0001-network-Remove-Team-from-translations.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1232751
+Patch6: 0001-printers-Remove-unused-function.patch
+Patch7: 0002-printers-Fix-setting-of-page-size.patch
 
-# diff of po/, from 189444fb05 against 3.8.6
-Patch9: translation-updates-3.8.6.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1256633
+Patch8: 0001-region-If-language-isn-t-set-in-AccountsService-show.patch
 
-Patch10: 0001-privacy-Don-t-leak-the-dialogs.patch
-
-Patch11: 0001-privacy-Immediately-option-not-truthful.patch
-
-# translation updates for bn_IN
-Patch12: more-translations.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=840913
-Patch13: 0001-display-Make-the-Apply-button-insensitive-for-invali.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1094480
-Patch14: 0001-keyboard-Make-it-possible-to-stop-watching-for-WM-ch.patch
-Patch15: 0002-keyboard-Fix-a-crash-if-the-WM-changes-or-restarts.patch
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=741661
-Patch16: 0001-network-Fix-typo-in-NetworkManager-version-checking.patch
-Patch17: 0001-network-Also-work-with-NM-1.0.patch
+Patch9: 0001-datetime-update-timezones-for-new-Pyongyang-Time.patch
+Source1: timezone_8.5_dim.png
+Source2: timezone_8.5.png
+Source3: timezone_9_dim.png
+Source4: timezone_9.png
 
 Requires: gnome-settings-daemon >= %{gsd_version}
-Requires: redhat-menus >= %{redhat_menus_version}
-Requires: gnome-icon-theme
 Requires: alsa-lib
-Requires: gnome-menus >= %{gnome_menus_version}
 Requires: gnome-desktop3 >= %{gnome_desktop_version}
 Requires: dbus-x11
 Requires: control-center-filesystem = %{epoch}:%{version}-%{release}
-# we need XRRGetScreenResourcesCurrent
-Requires: libXrandr >= %{libXrandr_version}
+Requires: glib2%{?_isa} >= %{glib2_version}
+Requires: gsettings-desktop-schemas%{?_isa} >= %{gsettings_desktop_schemas_version}
+Requires: gtk3%{?_isa} >= %{gtk3_version}
 # for user accounts
 Requires: accountsservice
 # For the user languages
 Requires: iso-codes
-# For the sound panel
-Requires: gnome-icon-theme-symbolic
+# For the sharing panel
+%if 0%{?fedora}
+Requires: rygel
+%endif
+Requires: vino
 # For the printers panel
 Requires: cups-pk-helper
 # For the network panel
@@ -88,29 +77,25 @@ BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gtk3-devel >= %{gtk3_version}
 BuildRequires: gdk-pixbuf2-devel >= 2.23.0
 BuildRequires: librsvg2-devel
-BuildRequires: GConf2-devel
 BuildRequires: gnome-desktop3-devel >= %{gnome_desktop_version}
 BuildRequires: desktop-file-utils >= %{desktop_file_utils_version}
 BuildRequires: libXcursor-devel
-BuildRequires: libXrandr-devel >= %{libXrandr_version}
 BuildRequires: gettext
-BuildRequires: gnome-menus-devel >= %{gnome_menus_version}
 BuildRequires: gnome-settings-daemon-devel >= %{gsd_version}
 BuildRequires: intltool >= 0.37.1
 BuildRequires: libsmbclient-devel
+BuildRequires: libsoup-devel
 BuildRequires: libXxf86misc-devel
 BuildRequires: libxkbfile-devel
 BuildRequires: libXScrnSaver-devel
-BuildRequires: gnome-doc-utils
 BuildRequires: libxml2-devel
-BuildRequires: dbus-devel >= 0.90
-BuildRequires: dbus-glib-devel >= 0.70
 BuildRequires: libcanberra-devel
 BuildRequires: chrpath
-BuildRequires: gsettings-desktop-schemas-devel
+BuildRequires: gsettings-desktop-schemas-devel >= %{gsettings_desktop_schemas_version}
 BuildRequires: pulseaudio-libs-devel libcanberra-devel
 BuildRequires: upower-devel
 BuildRequires: accountsservice-devel
+BuildRequires: ModemManager-glib-devel
 BuildRequires: NetworkManager-glib-devel >= 0.9.8
 BuildRequires: libnm-gtk-devel >= 0.9.8
 BuildRequires: polkit-devel
@@ -124,21 +109,15 @@ BuildRequires: gnome-online-accounts-devel
 BuildRequires: colord-devel
 BuildRequires: colord-gtk-devel
 BuildRequires: libnotify-devel
-BuildRequires: gnome-doc-utils
 BuildRequires: docbook-style-xsl
 BuildRequires: systemd-devel
 BuildRequires: libpwquality-devel
 BuildRequires: ibus-devel
-BuildRequires: automake autoconf libtool gnome-common intltool
+BuildRequires: grilo-devel
 %ifnarch s390 s390x
-BuildRequires: gnome-bluetooth-devel >= 3.3.4
+BuildRequires: gnome-bluetooth-devel >= 3.9.3
 BuildRequires: libwacom-devel
 %endif
-
-Requires(post): desktop-file-utils >= %{desktop_file_utils_version}
-Requires(post): shared-mime-info
-Requires(postun): desktop-file-utils >= %{desktop_file_utils_version}
-Requires(postun): shared-mime-info
 
 Provides: control-center-extra = %{epoch}:%{version}-%{release}
 Obsoletes: control-center-extra < 1:2.30.3-3
@@ -170,37 +149,28 @@ utilities.
 %prep
 %setup -q -n gnome-control-center-%{version}
 %patch0 -p1 -b .distro-logo
-%patch1 -p1 -b .linker
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1 -b .network-apply
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p2
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
+%patch1 -p1 -b .translations
+%patch2 -p1 -b .network-virt-dev-crash
+%patch3 -p1 -b .common-function-for-errors
+%patch4 -p1 -b .enterprise-accounts-deleting
+%patch5 -p1 -b .no-printers-detected-border
+%patch6 -p1 -b .unused-function
+%patch7 -p1 -b .page-size-setting
+%patch8 -p1 -b .ensure-correct-language
+%patch9 -p1 -b .pyongyang-time
+cp %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} panels/datetime/data/
 
 %build
 %configure \
         --disable-static \
         --disable-update-mimedb \
-        --with-libsocialweb=no \
-        --enable-systemd \
         CFLAGS="$RPM_OPT_FLAGS -Wno-error"
 
 # drop unneeded direct library deps with --as-needed
 # libtool doesn't make this easy, so we do it the hard way
 sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0 /g' -e 's/    if test "$export_dynamic" = yes && test -n "$export_dynamic_flag_spec"; then/      func_append compile_command " -Wl,-O1,--as-needed"\n      func_append finalize_command " -Wl,-O1,--as-needed"\n\0/' libtool
 
-make %{?_smp_mflags}
+make %{?_smp_mflags} V=1
 
 %install
 make install DESTDIR=$RPM_BUILD_ROOT
@@ -228,13 +198,11 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %post
 /sbin/ldconfig
 update-desktop-database &> /dev/null || :
-update-mime-database %{_datadir}/mime &> /dev/null || :
 touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
 
 %postun
 /sbin/ldconfig
 update-desktop-database &> /dev/null || :
-update-mime-database %{_datadir}/mime &> /dev/null || :
 if [ $1 -eq 0 ]; then
     touch --no-create %{_datadir}/icons/hicolor &>/dev/null
     gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
@@ -261,6 +229,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %{_datadir}/pixmaps/faces
 %{_datadir}/man/man1/gnome-control-center.1.*
 %{_datadir}/dbus-1/services/org.gnome.ControlCenter.SearchProvider.service
+%{_datadir}/dbus-1/services/org.gnome.ControlCenter.service
 %{_datadir}/gnome-shell/search-providers/gnome-control-center-search-provider.ini
 %{_datadir}/polkit-1/rules.d/gnome-control-center.rules
 %{_datadir}/bash-completion/completions/gnome-control-center
@@ -273,6 +242,38 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Wed Aug 26 2015 Rui Matos <rmatos@redhat.com> - 3.14.5-8
+- Update timezones for new "Pyongyang Time"
+Related: #1256633
+
+* Tue Aug 25 2015 Rui Matos <rmatos@redhat.com> - 3.14.5-7
+- If language isn't set in AccountsService, show current locale
+Resolves: #1256633
+
+* Thu Jun 18 2015 Marek Kasik <mkasik@redhat.com> 3.14.5-6
+- Fix setting of page size in Printers panel
+Resolves: #1232751
+
+* Thu Jun 18 2015 Marek Kasik <mkasik@redhat.com> 3.14.5-5
+- Show border around 'No printers detected' text
+Resolves: #1232758
+
+* Tue Jun 2 2015 Ondrej Holy <oholy@redhat.com> 3.14.5-4
+- Fix enterprise accounts deleting
+Resolves: #1141949
+
+* Wed May 27 2015 Rui Matos <rmatos@redhat.com> - 3.14.5-3
+- Add patch to fix a network panel crash
+Resolves: #1221078
+
+* Tue May 12 2015 Matthias Clasen <mclasen@redhat.com> 3.14.5-2
+- Rebuild against new colord
+Related: #1174602
+
+* Thu Apr 30 2015 Bastien Nocera <bnocera@redhat.com> 3.14.5-1
+- Update to 3.14.5
+Resolves: #1174602
+
 * Thu Jan 15 2015 Bastien Nocera <bnocera@redhat.com> 3.8.6-18
 - Make network panel work with NetworkManager 1.0
 Resolves: #1175499
