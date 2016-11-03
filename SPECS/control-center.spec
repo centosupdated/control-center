@@ -10,7 +10,7 @@
 Summary: Utilities to configure the GNOME desktop
 Name: control-center
 Version: 3.14.5
-Release: 8%{?dist}
+Release: 19%{?dist}
 Epoch: 1
 License: GPLv2+ and GFDL
 #VCS: git:git://git.gnome.org/gnome-control-center
@@ -40,6 +40,42 @@ Patch7: 0002-printers-Fix-setting-of-page-size.patch
 Patch8: 0001-region-If-language-isn-t-set-in-AccountsService-show.patch
 
 Patch9: 0001-datetime-update-timezones-for-new-Pyongyang-Time.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1298952
+Patch10: 0001-printers-avoid-crashes-when-searching-with-special-chars.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1298943
+Patch11: control-center-3.14.5-do-not-show-nameless-apps.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1298951
+Patch12: control-center-3.14.5-check-for-zero-length-string.patch
+Patch13: control-center-3.14.5-check-for-invalid-pointer.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1273273
+Patch14: gnome-control-center-3.14.5-EL7.3_translations.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1089037
+Patch15: 0001-wacom-Ensure-calibration-runs-on-the-builtin-display.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1293068
+Patch16: 0001-region-Avoid-overly-long-labels-causing-horizontal-s.patch
+Patch17: 0002-region-Be-more-thorough-in-cc_input_chooser_reset.patch
+Patch18: 0003-region-Avoid-duplicates-when-filtering-input-sources.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1306253
+# https://bugzilla.gnome.org/show_bug.cgi?id=709641
+Patch19: 0001-network-Fix-empty-Wifi-list.patch
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=761004
+# https://bugzilla.redhat.com/show_bug.cgi?id=1319744
+Patch20: 0001-network-read-secrets-for-the-VPN-connections.patch
+Patch21: 0002-network-Don-t-try-to-get-secrets-for-new-connections.patch
+Patch22: 0003-network-Avoid-warnings-while-closing-connection-edit.patch
+Patch23: 0004-network-Fix-a-crash-when-clicking-to-forget-a-VPN-on.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1273273 again
+Patch24: gnome-control-center-3.14.5-EL7.3_translations_for_it_ko.patch
+
 Source1: timezone_8.5_dim.png
 Source2: timezone_8.5.png
 Source3: timezone_9_dim.png
@@ -158,6 +194,22 @@ utilities.
 %patch7 -p1 -b .page-size-setting
 %patch8 -p1 -b .ensure-correct-language
 %patch9 -p1 -b .pyongyang-time
+%patch10 -p1 -b .printers-avoid-crashes-when-searching-with-special-chars
+%patch11 -p1 -b .do-not-show-nameless-apps
+%patch12 -p1 -b .check-for-zero-length-string
+%patch13 -p1 -b .check-for-invalid-pointer
+%patch14 -p1 -b .translation-updates
+%patch15 -p1 -b .wacom-calibrate-isd-on-builtin
+%patch16 -p1 -b .input-chooser-avoid-long-labels
+%patch17 -p1 -b .input-chooser-thorough-reset
+%patch18 -p1 -b .input-chooser-avoid-dupes
+%patch19 -p1 -b .network-fix-empty-wifi-list
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+
 cp %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} panels/datetime/data/
 
 %build
@@ -242,6 +294,46 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 
 %changelog
+* Thu Jun 30 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.5-19
+- Update translations again
+Resolves: #1273273
+
+* Wed May 18 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.5-17
+- Fix VPN passwords being blank when editing
+Resolves: #1319744
+
+* Wed May 18 2016 Bastien Nocera <bnocera@redhat.com> - 3.14.5-16
+- Fix empty Wi-Fi list
+Resolves: #1306253
+
+* Mon Apr 25 2016 Rui Matos <rmatos@redhat.com> - 1:3.14.5-15
+- Input chooser improvements
+  Resolves: #1293068
+
+* Wed Apr 20 2016 Carlos Garnacho <cgarnach@redhat.com> - 3.15.5-14
+- Calibrate Wacom ISD devices in builtin output
+  Resolves: #1089037
+
+* Wed Apr 13 2016 Matthias Clasen <mclasen@redhat.com> - 3.15.5-13
+- Translation updates
+  Resolves: #1273273
+
+* Wed Mar 16 2016 Martin Hatina <mhatina@redhat.com> - 3.14.5-12
+- Add missing patches
+- Resolves: #1298951
+
+* Wed Mar 16 2016 Martin Hatina <mhatina@redhat.com> - 3.14.5-11
+- Check zero length string and invalid pointer
+- Resolves: #1298951
+
+* Mon Mar 14 2016 Martin Hatina <mhatina@redhat.com> - 3.14.5-10
+- Do not show nameless applications
+- Resolves: #1298943
+
+* Mon Feb 15 2016 Felipe Borges <feborges@redhat.com> - 3.14.5-9
+- Avoid crashes when searching for printers with  special chars
+Resolves: #1298952
+
 * Wed Aug 26 2015 Rui Matos <rmatos@redhat.com> - 3.14.5-8
 - Update timezones for new "Pyongyang Time"
 Related: #1256633
