@@ -1,16 +1,16 @@
-From a78163475f2abf9c64d71e803bceaedb05f3a6c1 Mon Sep 17 00:00:00 2001
+From 6881c089a00b184358de3e6c80f2711f59ec5e04 Mon Sep 17 00:00:00 2001
 From: Carlos Garnacho <carlosg@gnome.org>
 Date: Mon, 13 Mar 2017 19:58:42 +0100
-Subject: [PATCH] mouse: Handle Synaptics devices again
+Subject: [PATCH 2/3] mouse: Handle Synaptics devices again
 
 If mutter can handle those, so can g-c-c
 ---
- panels/mouse/cc-mouse-caps-helper.c   | 90 +++++++++++++++++++++++++++++++----
- panels/mouse/gnome-mouse-properties.c | 10 +---
- 2 files changed, 82 insertions(+), 18 deletions(-)
+ panels/mouse/cc-mouse-caps-helper.c   | 85 ++++++++++++++++++++++++++++++++---
+ panels/mouse/gnome-mouse-properties.c | 10 +----
+ 2 files changed, 79 insertions(+), 16 deletions(-)
 
 diff --git a/panels/mouse/cc-mouse-caps-helper.c b/panels/mouse/cc-mouse-caps-helper.c
-index 3b912ce..0a8ccae 100644
+index 65e11df67..521f318d4 100644
 --- a/panels/mouse/cc-mouse-caps-helper.c
 +++ b/panels/mouse/cc-mouse-caps-helper.c
 @@ -25,9 +25,72 @@
@@ -112,21 +112,8 @@ index 3b912ce..0a8ccae 100644
  	/* else we unconditionally show all touchpad knobs */
          *have_two_finger_scrolling = TRUE;
          *have_edge_scrolling = TRUE;
-@@ -125,9 +196,10 @@ cc_synaptics_check (void)
-                                           GDK_SEAT_CAPABILITY_ALL_POINTING);
-         for (l = devicelist; l != NULL; l = l->next) {
-                 GdkDevice *device = l->data;
--                if (gdk_device_get_source (device) != GDK_SOURCE_TOUCHPAD)
--			continue;
- 
-+                if (gdk_device_get_source (device) != GDK_SOURCE_TOUCHPAD &&
-+                    gdk_device_get_source (device) != GDK_SOURCE_MOUSE)
-+			continue;
-                 if ((XIGetProperty (display, gdk_x11_device_get_id (device), prop,
-                                     0, 2, False, XA_INTEGER, &realtype, &realformat, &nitems,
-                                     &bytes_after, &data) == Success) && (realtype != None)) {
 diff --git a/panels/mouse/gnome-mouse-properties.c b/panels/mouse/gnome-mouse-properties.c
-index 126b762..d0196d3 100644
+index 95a74e418..e2053a5cd 100644
 --- a/panels/mouse/gnome-mouse-properties.c
 +++ b/panels/mouse/gnome-mouse-properties.c
 @@ -61,7 +61,6 @@ struct _CcMousePropertiesPrivate
@@ -148,7 +135,7 @@ index 126b762..d0196d3 100644
  	gtk_widget_set_visible (WID ("touchpad-frame"), d->have_touchpad);
  	if (!d->have_touchpad)
  		return;
-@@ -383,11 +378,8 @@ cc_mouse_properties_init (CcMouseProperties *object)
+@@ -387,11 +382,8 @@ cc_mouse_properties_init (CcMouseProperties *object)
  						 G_CALLBACK (device_changed), d);
  
  	d->have_mouse = mouse_is_present ();
@@ -162,5 +149,5 @@ index 126b762..d0196d3 100644
  	d->changing_scroll = FALSE;
  
 -- 
-2.9.3
+2.13.6
 
