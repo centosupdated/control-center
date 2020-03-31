@@ -11,7 +11,7 @@
 Name:           control-center
 Epoch:          1
 Version:        3.28.1
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -27,6 +27,8 @@ Patch5:         control-center-python3.patch
 Patch6:         thunderbolt-panel.patch
 Patch7:         gnuc99-standard.patch
 Patch8:         0001-po-Remove-soft-hyphens-from-japanese-translation.patch
+Patch9:         0001-thunderbolt-fix-double-free-in-bolt-client.patch
+Patch10:        0001-Calculate-better-extents-for-the-configured-displays.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -210,6 +212,14 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Thu Aug 08 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-6
+- Calculate better extents for the configured displays arrangement
+  Resolves: #1591643
+
+* Wed Aug 07 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-5
+- Fix crash in thunderbolt panel
+  Resolves: #1672289
+
 * Tue Sep 04 2018 Kalev Lember <klember@redhat.com> - 3.28.1-4
 - Backport two additional upstream patches for thunderbolt panel
 - Resolves: #1594880
