@@ -11,7 +11,7 @@
 Name:           control-center
 Epoch:          1
 Version:        3.28.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -29,6 +29,7 @@ Patch7:         gnuc99-standard.patch
 Patch8:         0001-po-Remove-soft-hyphens-from-japanese-translation.patch
 Patch9:         0001-thunderbolt-fix-double-free-in-bolt-client.patch
 Patch10:        0001-Calculate-better-extents-for-the-configured-displays.patch
+Patch11:        categorize-infiniband.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -212,6 +213,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Thu Jun 11 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-7
+- Categorize Infiniband devices correctly
+  Resolves: #1630154
+
 * Thu Aug 08 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-6
 - Calculate better extents for the configured displays arrangement
   Resolves: #1591643
