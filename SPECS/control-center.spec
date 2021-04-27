@@ -11,7 +11,7 @@
 Name:           control-center
 Epoch:          1
 Version:        3.28.1
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -30,6 +30,7 @@ Patch8:         0001-po-Remove-soft-hyphens-from-japanese-translation.patch
 Patch9:         0001-thunderbolt-fix-double-free-in-bolt-client.patch
 Patch10:        0001-Calculate-better-extents-for-the-configured-displays.patch
 Patch11:        categorize-infiniband.patch
+Patch12:        show-printers-panel-everywhere.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -213,6 +214,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Fri Mar 12 2021 Marek Kasik <mkasik@redhat.com> - 3.28.1-8
+- Enable Printers panel in all environments
+- Resolves: #1559431
+
 * Thu Jun 11 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.1-7
 - Categorize Infiniband devices correctly
   Resolves: #1630154
