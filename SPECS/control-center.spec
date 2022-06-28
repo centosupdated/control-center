@@ -11,7 +11,7 @@
 Name:           control-center
 Epoch:          1
 Version:        3.28.1
-Release:        8%{?dist}
+Release:        8%{?dist}.1
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -31,12 +31,15 @@ Patch9:         0001-thunderbolt-fix-double-free-in-bolt-client.patch
 Patch10:        0001-Calculate-better-extents-for-the-configured-displays.patch
 Patch11:        categorize-infiniband.patch
 Patch12:        show-printers-panel-everywhere.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2098262
+Patch13:        timezone-map.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-style-xsl libxslt
 BuildRequires:  gettext
+BuildRequires:  git
 BuildRequires:  libXxf86misc-devel
 BuildRequires:  meson
 BuildRequires:  pkgconfig(accountsservice)
@@ -144,7 +147,7 @@ can install configuration files that are picked up by the control-center
 utilities.
 
 %prep
-%autosetup -n gnome-control-center-%{version} -p1
+%autosetup -n gnome-control-center-%{version} -p1 -Sgit
 
 %build
 %meson -Ddocumentation=true
@@ -214,6 +217,10 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Wed Jun 22 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.1-8.1
+- Remove timezone boundaries
+  Resolves: #2098262
+
 * Fri Mar 12 2021 Marek Kasik <mkasik@redhat.com> - 3.28.1-8
 - Enable Printers panel in all environments
 - Resolves: #1559431

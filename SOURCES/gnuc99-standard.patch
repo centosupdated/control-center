@@ -13,7 +13,7 @@ index 84e04334c..0636d41b6 100644
 +++ b/meson.build
 @@ -2,7 +2,8 @@ project(
    'gnome-control-center', 'c',
-   version: '3.28.2',
+   version: '3.28.1',
    license: 'GPL2+',
 -  meson_version: '>= 0.43.0'
 +  meson_version: '>= 0.43.0',

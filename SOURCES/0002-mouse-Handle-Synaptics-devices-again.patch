@@ -10,7 +10,7 @@ If mutter can handle those, so can g-c-c
  2 files changed, 79 insertions(+), 16 deletions(-)
 
 diff --git a/panels/mouse/cc-mouse-caps-helper.c b/panels/mouse/cc-mouse-caps-helper.c
-index 65e11df67..521f318d4 100644
+index acbe9c94a..456edd817 100644
 --- a/panels/mouse/cc-mouse-caps-helper.c
 +++ b/panels/mouse/cc-mouse-caps-helper.c
 @@ -25,9 +25,72 @@
@@ -88,7 +88,7 @@ index 65e11df67..521f318d4 100644
 +                                          gboolean *have_tap_to_click)
  {
          Display *display;
- 	GList *devicelist, *l;
+ 	g_autoptr(GList) devicelist = NULL;
 @@ -91,10 +154,18 @@ cc_touchpad_check_capabilities (gboolean *have_two_finger_scrolling,
                                  gboolean *have_edge_scrolling,
                                  gboolean *have_tap_to_click)
@@ -113,7 +113,7 @@ index 65e11df67..521f318d4 100644
          *have_two_finger_scrolling = TRUE;
          *have_edge_scrolling = TRUE;
 diff --git a/panels/mouse/gnome-mouse-properties.c b/panels/mouse/gnome-mouse-properties.c
-index 95a74e418..e2053a5cd 100644
+index 4d0920b2d..b280e863c 100644
 --- a/panels/mouse/gnome-mouse-properties.c
 +++ b/panels/mouse/gnome-mouse-properties.c
 @@ -61,7 +61,6 @@ struct _CcMousePropertiesPrivate
@@ -148,6 +148,3 @@ index 95a74e418..e2053a5cd 100644
  
  	d->changing_scroll = FALSE;
  
--- 
-2.13.6
-
